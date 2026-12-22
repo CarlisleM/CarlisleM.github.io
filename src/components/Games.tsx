@@ -15,6 +15,18 @@ const filters: { id: Filter; label: string }[] = [
   { id: 'owned', label: 'Mine' },
 ]
 
+type Sort = 'visits' | 'playing'
+
+const sorts: { id: Sort; label: string }[] = [
+  { id: 'visits', label: 'Visits' },
+  { id: 'playing', label: 'Playing' },
+]
+
+const sortValue: Record<Sort, (view: GameView) => number> = {
+  visits: (view) => view.stats?.visits ?? 0,
+  playing: (view) => view.stats?.playing ?? 0,
+}
+
 const ownershipBadge: Record<Ownership, string> = {
   owned: 'My game',
   contributed: 'Worked on',
@@ -26,28 +38,20 @@ const collapsedCount = 9
 
 export function Games({ views }: { views: GameView[] }) {
   const [filter, setFilter] = useState<Filter>('all')
+  const [sort, setSort] = useState<Sort>('visits')
   const [expanded, setExpanded] = useState(false)
   const matching = views
     .filter((view) => filter === 'all' || view.ownership === filter || (filter === 'brand' && view.ownership === 'integration'))
-    .sort((a, b) => (b.stats?.visits ?? 0) - (a.stats?.visits ?? 0))
+    .sort((a, b) => sortValue[sort](b) - sortValue[sort](a) || sortValue.visits(b) - sortValue.visits(a))
   const shown = expanded ? matching : matching.slice(0, collapsedCount)
 
   const filterBar = (
-    <div className="flex self-start border-2 border-line md:self-auto">
-      {filters.map((option) => (
-        <button
-          key={option.id}
-          onClick={() => setFilter(option.id)}
-          className={`relative px-3.5 py-2 font-mono text-xs tracking-widest uppercase transition-colors not-first:border-l-2 not-first:border-line sm:px-4 ${
-            filter === option.id ? 'text-ink' : 'text-muted hover:text-cream'
-          }`}
-        >
-          {filter === option.id && (
-            <motion.span layoutId="filter-pill" className="absolute inset-0 bg-volt" transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }} />
-          )}
-          <span className="relative">{option.label}</span>
-        </button>
-      ))}
+    <div className="flex flex-wrap items-center gap-3 self-start md:justify-end md:self-auto">
+      <SegmentedControl options={filters} value={filter} onChange={setFilter} pillId="filter-pill" />
+      <div className="flex items-center gap-2">
+        <span className="font-mono text-[10px] tracking-widest text-muted uppercase">Sort</span>
+        <SegmentedControl options={sorts} value={sort} onChange={setSort} pillId="sort-pill" />
+      </div>
     </div>
   )
 
@@ -75,6 +79,37 @@ export function Games({ views }: { views: GameView[] }) {
         </div>
       )}
     </section>
+  )
+}
+
+function SegmentedControl<T extends string>({
+  options,
+  value,
+  onChange,
+  pillId,
+}: {
+  options: { id: T; label: string }[]
+  value: T
+  onChange: (value: T) => void
+  pillId: string
+}) {
+  return (
+    <div className="flex border-2 border-line">
+      {options.map((option) => (
+        <button
+          key={option.id}
+          onClick={() => onChange(option.id)}
+          className={`relative px-3.5 py-2 font-mono text-xs tracking-widest uppercase transition-colors not-first:border-l-2 not-first:border-line sm:px-4 ${
+            value === option.id ? 'text-ink' : 'text-muted hover:text-cream'
+          }`}
+        >
+          {value === option.id && (
+            <motion.span layoutId={pillId} className="absolute inset-0 bg-volt" transition={{ type: 'spring', bounce: 0.15, duration: 0.45 }} />
+          )}
+          <span className="relative">{option.label}</span>
+        </button>
+      ))}
+    </div>
   )
 }
 
