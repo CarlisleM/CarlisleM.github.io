@@ -30,6 +30,7 @@ export const games: GameEntry[] = [
   { placeId: 108442042267736, ownership: 'owned' },
   { placeId: 124822748780975, ownership: 'owned' },
   { placeId: 113748320871272, ownership: 'owned' },
+  { placeId: 75095589267557, ownership: 'owned' },
 
   { placeId: 105011592530400, ownership: 'contributed' },
   { placeId: 94640181989498, ownership: 'contributed' },
@@ -61,6 +62,8 @@ export const games: GameEntry[] = [
   { placeId: 103754275310547, ownership: 'contributed' },
   { placeId: 119958473240233, ownership: 'contributed' },
   { placeId: 120219252362013, ownership: 'contributed' },
+  { placeId: 83591035318004, ownership: 'contributed' },
+  { placeId: 134649509355224, ownership: 'contributed' },
 
   { placeId: 15536298749, ownership: 'brand' },
   { placeId: 14618379101, ownership: 'brand' },
@@ -74,4 +77,6 @@ export const games: GameEntry[] = [
   { placeId: 133968315607063, ownership: 'integration' },
   { placeId: 87311102000285, ownership: 'integration' },
   { placeId: 81535567274521, ownership: 'integration' },
+  { placeId: 109509029034984, ownership: 'integration' },
+  { placeId: 115599018087832, ownership: 'integration' },
 ]
