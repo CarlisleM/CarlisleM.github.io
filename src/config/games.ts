@@ -64,6 +64,7 @@ export const games: GameEntry[] = [
   { placeId: 120219252362013, ownership: 'contributed' },
   { placeId: 83591035318004, ownership: 'contributed' },
   { placeId: 134649509355224, ownership: 'contributed' },
+  { placeId: 86473586185495, ownership: 'contributed' },
 
   { placeId: 15536298749, ownership: 'brand' },
   { placeId: 14618379101, ownership: 'brand' },
